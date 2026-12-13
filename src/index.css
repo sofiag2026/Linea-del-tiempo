@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pathFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-path-flow {
+  animation: pathFlow 1.8s linear infinite;
+}
+
+@keyframes stickerFloatA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(var(--sticker-rot, -6deg));
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(calc(var(--sticker-rot, -6deg) + 3deg));
+  }
+}
+
+@keyframes stickerFloatB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(var(--sticker-rot, 8deg));
+  }
+  50% {
+    transform: translate3d(4px, 9px, 0) rotate(calc(var(--sticker-rot, 8deg) - 3deg));
+  }
+}
+
+@keyframes stickerFloatC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(var(--sticker-rot, -4deg));
+  }
+  50% {
+    transform: translate3d(-4px, -8px, 0) rotate(calc(var(--sticker-rot, -4deg) - 2.5deg));
+  }
+}
+
+.sticker-float-a {
+  animation: stickerFloatA 6.5s ease-in-out infinite;
+}
+
+.sticker-float-b {
+  animation: stickerFloatB 7.8s ease-in-out infinite;
+}
+
+.sticker-float-c {
+  animation: stickerFloatC 7.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-path-flow,
+  .sticker-float-a,
+  .sticker-float-b,
+  .sticker-float-c {
+    animation: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Misión del conocimiento: un viaje a través del tiempo",
+  "description": "Línea del tiempo interactiva presentada como un juego de recorrido por cinco estaciones sobre ciencia, investigación, tecnología, generación de ideas y gestión empresarial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
